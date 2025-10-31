@@ -8,7 +8,7 @@ import HeroSlider from "@/components/HeroSlider";
 import Image from "next/image";
 import AssociatedBrands from "../associatedbrands/page";
 
-const navItems = ["Home", "About", "Services", "Contact"];
+const navItems = ["Home", "About", "Products", "Contact"];
 
 const heroMetrics = [
   { label: "Fire/Smoke Curtains", description: "Advanced protection systems" },
@@ -187,7 +187,9 @@ export default function Home() {
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/80 to-transparent" />
         <div className="absolute inset-x-0 bottom-[140px] h-[220px] rounded-[120px] bg-[#040404] hidden sm:block" />
 
-        <Header navItems={navItems} />
+        <div className="pt-8">
+          <Header navItems={navItems} />
+        </div>
 
         <div className="relative mx-auto grid w-full max-w-6xl gap-8 sm:gap-12 px-4 sm:px-6 pb-16 sm:pb-24 pt-0 -mt-2 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div

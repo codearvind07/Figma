@@ -3,8 +3,9 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
+import { motion } from "framer-motion";
 
-const navItems = ["Home", "About", "Services", "Contact"];
+const navItems = ["Home", "About", "Products", "Contact"];
 
 export default function About() {
   const offerings = [
@@ -41,64 +42,112 @@ export default function About() {
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/80 to-transparent" />
         <div className="absolute inset-x-0 bottom-[140px] h-[220px] rounded-[120px] bg-[#040404]" />
 
-        <Header navItems={navItems} />
+        <div className="pt-8">
+          <Header navItems={navItems} />
+        </div>
 
         {/* Rectangular Image Section */}
-        <div className="relative mx-auto w-full max-w-7xl px-6 pt-10">
-          <div className="relative h-64 w-full rounded-[24px] overflow-hidden">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pt-0 ">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="relative h-[580px] w-full rounded-[24px] overflow-hidden"
+          >
             <Image 
-              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+              src="/assets/about.jpg"
               alt="Engineering and Technology"
               fill
               className="object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center text-white">
-                <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[64px]">
+            <div className="absolute inset-0 " />
+            <div className="absolute inset-0 flex items-center justify-center mt-64">
+              <div className="text-center text-black">
+                <motion.h1 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[64px]"
+                >
                   About SEII
-                </h1> 
-                <p className="mt-4 text-xl font-light text-white/90">
+                </motion.h1> 
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
+                  className="mt-4 text-xl font-light text-black"
+                >
                   A Brief Story About The Company
-                </p>
+                </motion.p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-6xl px-6 pb-24 pt-16">
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-24 pt-4">
 
-          <div className="mt-16 grid gap-12 md:grid-cols-2">
-            <div className="rounded-[48px] border border-white/10 bg-[#050505] p-8 md:p-12">
-              <h2 className="text-3xl font-semibold text-white">Who We Are</h2>
-              <p className="mt-6 text-white/70">
-                SEII - Where fresh thinking meets expertise.
-              </p>
-              <p className="mt-4 text-white/70">
-                As a dynamic, young company powered by experienced professionals, we're redefining what's possible in engineering solutions.
-              </p>
-              <p className="mt-4 text-white/70">
-                Based in Delhi's industrial corridor, SEII combines agility and innovation with deep technical knowledge and a proven track record. Our team doesn't just solve today's challenges; we anticipate tomorrow's opportunities.
-              </p>
-            </div>
+          <div className="mt-16 grid gap-8 md:grid-cols-2">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="rounded-[48px] border border-white/10 bg-gradient-to-br from-[#0A0A0A] to-[#111111] p-8 md:p-12 shadow-xl"
+            >
+              <div className="flex items-center mb-6">
+                <div className="h-1 w-12 bg-yellow-400 rounded-full"></div>
+                <h2 className="ml-4 text-3xl font-semibold text-white">Who We Are</h2>
+              </div>
+              <div className="space-y-4">
+                <p className="text-white/90 leading-relaxed">
+                  SEII - Where fresh thinking meets expertise.
+                </p>
+                <p className="text-white/70 leading-relaxed">
+                  As a dynamic, young company powered by experienced professionals, we're redefining what's possible in engineering solutions.
+                </p>
+                <p className="text-white/70 leading-relaxed">
+                  Based in Delhi's industrial corridor, SEII combines agility and innovation with deep technical knowledge and a proven track record. Our team doesn't just solve today's challenges; we anticipate tomorrow's opportunities.
+                </p>
+              </div>
+            </motion.div>
 
-            <div className="rounded-[48px] border border-white/10 bg-[#050505] p-8 md:p-12">
-              <h2 className="text-3xl font-semibold text-white">Our Commitment</h2>
-              <p className="mt-6 text-white/70">
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="rounded-[48px] border border-white/10 bg-gradient-to-br from-[#0A0A0A] to-[#111111] p-8 md:p-12 shadow-xl"
+            >
+              <div className="flex items-center mb-6">
+                <div className="h-1 w-12 bg-yellow-400 rounded-full"></div>
+                <h2 className="ml-4 text-3xl font-semibold text-white">Our Commitment</h2>
+              </div>
+              <p className="text-white/70 leading-relaxed">
                 Our commitment goes beyond project completion; we build lasting partnerships through innovation, precision, and unwavering quality standards, ensuring your success in an evolving industrial landscape.
               </p>
-              <div className="mt-8 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-5xl font-bold text-yellow-400">2025</div>
-                  <div className="mt-2 text-white/70">ESTD</div>
+              <div className="mt-8 flex items-center">
+                <div className="relative h-16 w-16">
+                  <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+                    <span className="text-black font-bold text-xl">2025</span>
+                  </div>
+                </div>
+                <div className="ml-4">
+                  <p className="text-white font-semibold">Year of Establishment</p>
+                  <p className="text-white/70">Building the future since day one</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* Redesigned Offerings Section with Images */}
-          <div className="mt-16 rounded-[48px] border border-white/10 bg-[#050505] p-8 md:p-12">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mt-16 rounded-[48px] border border-white/10 bg-[#050505] p-8 md:p-12"
+          >
             <h2 className="text-3xl font-semibold text-white text-center">Our Offerings</h2>
             <p className="mt-4 text-center text-white/70 max-w-3xl mx-auto">
               Speciality Engineering India Inc. delivers innovative fire safety and lighting solutions, blending advanced technology with expert-driven precision.
@@ -106,8 +155,13 @@ export default function About() {
             
             <div className="mt-12 grid gap-8 sm:grid-cols-2">
               {offerings.map((offering, index) => (
-                <div 
-                  key={offering.title} 
+                <motion.div
+                  key={offering.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -10 }}
                   className="rounded-3xl border border-white/10 bg-[#0A0A0A] overflow-hidden transition-all duration-300 hover:border-white/20"
                 >
                   <div className="relative h-48 w-full">
@@ -125,12 +179,18 @@ export default function About() {
                       {offering.description}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="mt-16 rounded-[48px] border border-white/10 bg-[#050505] p-8 md:p-12">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mt-16 rounded-[48px] border border-white/10 bg-[#050505] p-8 md:p-12"
+          >
             <div className="grid gap-12 md:grid-cols-2 items-center">
               <div>
                 <h2 className="text-3xl font-semibold text-white">Our Mission</h2>
@@ -151,15 +211,13 @@ export default function About() {
               </div>
               <div className="rounded-[30px] bg-gradient-to-br from-[#2E3192] to-[#1BFFFF] p-8 text-center">
                 <h3 className="text-2xl font-semibold text-white">Future Ready</h3>
-                <p className="mt-4 text-white/90">
-                  Established 2025
-                </p>
+                
                 <div className="mt-6 text-4xl font-bold text-white">
                   SPECIALITY<br/>ENGINEERING<br/>INDIA INC.
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
       <Footer />

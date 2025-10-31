@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Footer from "@/components/Footer";
 import { useState } from "react";
 
-const navItems = ["Home", "About", "Services", "Contact"];
+const navItems = ["Home", "About", "Products", "Contact"];
 
 const contactInfo = [
   {
@@ -62,7 +62,9 @@ export default function Contact() {
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/80 to-transparent" />
         <div className="absolute inset-x-0 bottom-[140px] h-[220px] rounded-[120px] bg-[#040404]" />
 
-        <Header navItems={navItems} />
+        <div className="pt-8">
+          <Header navItems={navItems} />
+        </div>
 
         <div className="relative mx-auto w-full max-w-6xl px-6 pb-24 pt-16">
           <div className="text-center">
@@ -99,15 +101,22 @@ export default function Contact() {
                 ))}
               </div>
 
-              <div className="mt-8 rounded-[30px] bg-gradient-to-br from-[#2E3192] to-[#1BFFFF] p-6 text-center">
-                <h3 className="text-xl font-semibold text-white">Scan QR to Download the Catalogue</h3>
-                <div className="mt-4 flex justify-center">
-                  <div className="h-32 w-32 bg-white/20 rounded-xl flex items-center justify-center">
-                    <span className="text-white/70">QR Code Placeholder</span>
-                  </div>
+              <div className="mt-8 rounded-[30px] border border-white/10 bg-[#050505] p-6">
+                <h3 className="text-xl font-semibold text-white mb-4">Our Location</h3>
+                <div className="rounded-2xl overflow-hidden bg-black/20">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3499.9999999999995!2d77.1444!3d28.7144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d0140a6a6a6a6%3A0x1234567890abcdef!2sSpeciality%20Engineering%20India%20Inc.!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                    width="100%"
+                    height="300"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Speciality Engineering India Inc. Location"
+                  ></iframe>
                 </div>
                 <p className="mt-4 text-white/90 text-sm">
-                  Scan this QR code to download our product catalogue and learn more about our fire safety solutions.
+                  Visit our office at G&JU-72A, Pitampura, North West Delhi-110034
                 </p>
               </div>
             </motion.div>

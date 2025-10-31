@@ -37,7 +37,7 @@ export default function Footer() {
         <div className="space-y-4">
           <h4 className="text-sm font-semibold uppercase tracking-[0.4em] text-white">Company</h4>
           <ul className="space-y-3 text-sm text-white/70">
-            {["Home", "About Us", "Services", "Contact", "Blog"].map((item) => (
+            {["Home", "About Us", "Products", "Contact", "Blog"].map((item) => (
               <li key={item} className="hover:text-white cursor-pointer">
                 {item}
               </li>
